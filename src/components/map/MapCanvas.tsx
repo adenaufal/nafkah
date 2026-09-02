@@ -41,6 +41,12 @@ export const BASEMAPS: Record<string, StyleSpecification | string> = {
 
 const INDONESIA_CENTER: [number, number] = [117.5, -2.2];
 
+/** Bounds that frame the whole archipelago; shared by initial fit + reset. */
+const INDONESIA_BOUNDS: [[number, number], [number, number]] = [
+  [94, -11],
+  [142, 6.5],
+];
+
 /**
  * Fully local style: no tile servers, no fonts — works without internet.
  * Region boundaries come from the local TopoJSON, so the choropleth still
@@ -138,6 +144,8 @@ export default function MapCanvas() {
     text: string;
   } | null>(null);
   const hoverRef = useRef<string | null>(null);
+  /* Frame Indonesia once on first ready; 'load' re-fires on every setStyle. */
+  const didInitialFit = useRef(false);
   /* Latest values are read after asynchronous style loads complete. */
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -189,9 +197,28 @@ export default function MapCanvas() {
         );
       }
       setMapReady(true);
+      fitIndonesiaOnce();
     });
 
     mapRef.current = map;
+
+    // The map is often constructed while the flex container is still 0×0 (the
+    // h-dvh viewport height resolves a beat late), so MapLibre falls back to a
+    // 400×300 canvas and any fit computed then frames empty ocean. Wait for the
+    // container to have a real size, then resize + fit Indonesia exactly once —
+    // the same fit "Atur ulang" runs. resize() also forces the first WebGL
+    // paint, so a cold load frames itself with no manual reset.
+    function fitIndonesiaOnce() {
+      const el = containerRef.current;
+      if (!el || el.clientWidth === 0 || el.clientHeight === 0) return;
+      map.resize();
+      if (!didInitialFit.current && map.isStyleLoaded()) {
+        didInitialFit.current = true;
+        map.fitBounds(INDONESIA_BOUNDS, { padding: 24, duration: 0 });
+      }
+    }
+    const resizeObserver = new ResizeObserver(fitIndonesiaOnce);
+    resizeObserver.observe(containerRef.current);
 
     // Offline fallback: if tiles can't be fetched (no internet, blocked CDN),
     // the remote style never finishes loading — swap in the local style so
@@ -203,6 +230,7 @@ export default function MapCanvas() {
 
     return () => {
       clearTimeout(fallbackTimer);
+      resizeObserver.disconnect();
       mapRef.current = null;
       map.remove();
     };
@@ -328,13 +356,7 @@ export default function MapCanvas() {
   /* ---------- reset view ---------- */
   useEffect(() => {
     if (state.resetViewToken === 0) return;
-    mapRef.current?.fitBounds(
-      [
-        [94, -11],
-        [142, 6.5],
-      ],
-      { padding: 24, duration: 700 },
-    );
+    mapRef.current?.fitBounds(INDONESIA_BOUNDS, { padding: 24, duration: 700 });
   }, [state.resetViewToken]);
 
   /* ---------- flyTo on selection from search/list ---------- */
