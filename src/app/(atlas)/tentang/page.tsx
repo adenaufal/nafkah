@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AboutHeader, ShowGuideButton } from "@/components/doc/AboutClient";
-import { CORRECTION_FORM_URL, DISCUSSIONS_URL } from "@/lib/links";
+import { CORRECTION_FORM_URL, ISSUES_URL, REPO_URL } from "@/lib/links";
 import manifest from "../../../../public/data/v2026.1/manifest.json";
 import pkg from "../../../../package.json";
 
@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tentang" },
 };
 
-const REPO = "https://github.com/adenaufal/nafkah";
 const linkCls =
   "font-semibold text-accent-ink underline decoration-rule-2 underline-offset-2 hover:decoration-accent";
 
@@ -253,22 +252,22 @@ export default function TentangPage() {
             </li>
             <li>
               <a
-                href={DISCUSSIONS_URL}
+                href={ISSUES_URL}
                 target="_blank"
                 rel="noreferrer"
                 className={linkCls}
               >
-                Saran fitur &amp; bug di Discussions
+                Saran fitur &amp; bug di GitLab Issues
               </a>
             </li>
             <li>
               <a
-                href={REPO}
+                href={REPO_URL}
                 target="_blank"
                 rel="noreferrer"
                 className={linkCls}
               >
-                Lihat kode &amp; kirim pull request
+                Lihat kode &amp; kirim merge request
               </a>
             </li>
             <li>
@@ -316,8 +315,8 @@ export default function TentangPage() {
           </ul>
           <p>
             Semua kode, data, dan catatan keputusannya bisa diperiksa di{" "}
-            <a href={REPO} target="_blank" rel="noreferrer" className={linkCls}>
-              GitHub
+            <a href={REPO_URL} target="_blank" rel="noreferrer" className={linkCls}>
+              GitLab
             </a>
             .
           </p>

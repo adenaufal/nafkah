@@ -125,7 +125,7 @@ export function DataSources({ f, m }: { f: BookletFacts; m: MethodFacts }) {
           >
             formulir koreksi
           </a>{" "}
-          atau GitHub. Laporan diperiksa manual terhadap penetapan resmi dan
+          atau GitLab. Laporan diperiksa manual terhadap penetapan resmi dan
           tidak mengubah data secara otomatis. Setiap perubahan data dicatat di{" "}
           <a
             href="https://nafkah.adenaufal.com/data/CHANGELOG.md"
