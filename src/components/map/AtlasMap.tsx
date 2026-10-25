@@ -162,6 +162,7 @@ export default function AtlasMap({
       });
       map.touchZoomRotate.disableRotation();
       mapRef.current = map;
+      fallBackOnRejectedStyle(map, initial.darkMode);
       // The rail/sheet padding lives on the camera itself: fitBounds adds
       // its own padding on top, so every fit below passes only a margin.
       map.setPadding(padRef.current);
@@ -241,6 +242,7 @@ export default function AtlasMap({
       if (cancelled || !map) return;
       readyRef.current = false;
       map.setStyle(style, { diff: false });
+      fallBackOnRejectedStyle(map, state.darkMode);
       const restore = () => {
         if (cancelled || mapRef.current !== map) return;
         if (!map.isStyleLoaded()) {
@@ -428,6 +430,27 @@ function hatch(): Uint8Array {
     }
   }
   return data;
+}
+
+/**
+ * MapLibre refuses a style that fails validation: style.load never fires and
+ * the map stays blank. Errors before style.load can only come from that
+ * check, so the first one swaps in the local style and the choropleth still
+ * paints. Later errors (tiles, glyphs) are left to MapLibre.
+ */
+function fallBackOnRejectedStyle(map: MLMap, dark: boolean) {
+  let settled = false;
+  const onError = () => {
+    if (settled) return;
+    settled = true;
+    map.off("error", onError);
+    map.setStyle(flatStyle(dark), { diff: false });
+  };
+  map.on("error", onError);
+  map.once("style.load", () => {
+    settled = true;
+    map.off("error", onError);
+  });
 }
 
 function provision(map: MLMap, live: Live) {
