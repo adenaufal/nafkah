@@ -104,6 +104,23 @@ const HIDE = new Set([
   "housenumber",
 ]);
 
+/**
+ * An expression `all` filter, as in CARTO's Protomaps-based styles:
+ * `["all", ["==", ["get", "kind"], "country"], …]`. Every condition reads its
+ * property through an expression, never through a bare legacy key.
+ */
+function isExpressionAll(filter: unknown): filter is unknown[] {
+  return (
+    Array.isArray(filter) &&
+    filter[0] === "all" &&
+    filter
+      .slice(1)
+      .every(
+        (condition) => Array.isArray(condition) && Array.isArray(condition[1]),
+      )
+  );
+}
+
 function recolor(
   layer: LayerSpecification,
   p: PaperPalette,
@@ -146,12 +163,19 @@ function recolor(
     const isWater = id.startsWith("water");
     const isCountry = id.startsWith("place_country");
     // The choropleth already says "Indonesia"; its country label would sit
-    // on top of the data, so only neighbours keep theirs.
+    // on top of the data, so only neighbours keep theirs. The extra condition
+    // must match the filter's syntax: MapLibre rejects the whole style when
+    // an `all` mixes legacy and expression conditions, and the map stays
+    // blank. Other filter shapes are left alone.
     const filter =
-      isCountry && Array.isArray(layer.filter) && layer.filter[0] === "all"
+      isCountry && isExpressionAll(layer.filter)
         ? ([
             ...layer.filter,
-            ["!=", "name_en", "Indonesia"],
+            [
+              "!=",
+              ["coalesce", ["get", "name:en"], ["get", "name"]],
+              "Indonesia",
+            ],
           ] as unknown as typeof layer.filter)
         : layer.filter;
     return {
