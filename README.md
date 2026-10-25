@@ -1,6 +1,6 @@
 # Nafkah: Peta Kecukupan Gaji dan Biaya Hidup Indonesia
 
-[![CI](https://github.com/adenaufal/nafkah/actions/workflows/ci.yml/badge.svg)](https://github.com/adenaufal/nafkah/actions/workflows/ci.yml)
+[![CI](https://gitlab.com/adenaufal/nafkah/badges/main/pipeline.svg)](https://gitlab.com/adenaufal/nafkah/-/pipelines)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA.md)
 
@@ -19,7 +19,7 @@ kebutuhanmu.
 Coba di [nafkah.adenaufal.com](https://nafkah.adenaufal.com).
 
 Versi kode sumber saat ini adalah `v0.4.0`. Kode sumber dan dataset tersedia
-secara terbuka di [repositori GitHub](https://github.com/adenaufal/nafkah).
+secara terbuka di [repositori GitLab](https://gitlab.com/adenaufal/nafkah).
 
 ## Fitur
 
@@ -251,7 +251,7 @@ provinsi, sesuai Kepmendagri No. 100.1.1-6117.
 Menemukan angka yang perlu diperbaiki? Baca [panduan kontribusi](CONTRIBUTING.md).
 Koreksi data jadi prioritas, dan setiap angka wajib disertai `source`, `asOf`,
 serta `confidence`. Untuk masukan, gunakan [form koreksi data](https://airtable.com/appri285d7CNF5mqc/pagbuVQAdt3s9mEaV/form)
-jika kamu menemukan angka yang meleset, atau [GitHub Discussions](https://github.com/adenaufal/nafkah/discussions)
+jika kamu menemukan angka yang meleset, atau [GitLab Issues](https://gitlab.com/adenaufal/nafkah/-/issues)
 untuk saran fitur, bug, dan diskusi umum. Setiap koreksi tetap diperiksa
 secara manual sebelum masuk ke dataset. Rencana pengembangan ada di
 [roadmap](ROADMAP.md).

@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import type { BookletFacts } from "@/data/bookletFacts";
 import { formatDate } from "@/lib/format";
+import { REPO_URL } from "@/lib/links";
 import { pageLabel } from "../pages";
 import { SITE_QR } from "../qr";
 import { Sheet, T } from "../Sheet";
-
-const REPO = "https://github.com/adenaufal/nafkah";
 
 export function BackCover({ f }: { f: BookletFacts }) {
   const cite = `Nafkah, dataset ${f.datasetVersion} (${formatDate(f.generatedAt)}). nafkah.adenaufal.com — data CC BY 4.0, kode MIT.`;
@@ -19,8 +18,8 @@ export function BackCover({ f }: { f: BookletFacts }) {
       "Kode & data terbuka",
       <>
         Semua kode dan dataset ada di{" "}
-        <a href={REPO} className="font-semibold text-ink underline decoration-rule-2 underline-offset-2">
-          github.com/adenaufal/nafkah
+        <a href={REPO_URL} className="font-semibold text-ink underline decoration-rule-2 underline-offset-2">
+          {REPO_URL.replace(/^https:\/\//, "")}
         </a>
         . Koreksi data dan saran fitur diterima di sana.
       </>,

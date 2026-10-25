@@ -1,0 +1,20 @@
+# CI: typecheck, test, dan build untuk setiap merge request dan push ke main.
+# Deploy ke Cloudflare tidak berjalan di sini.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build:
+  image: node:22
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run typecheck
+    - npm test
+    - npm run build

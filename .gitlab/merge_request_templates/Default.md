@@ -2,11 +2,11 @@
 
 ## Apa yang diubah
 
-<!-- Satu topik per PR (mis. "koreksi UMK Jawa Timur 2026"). -->
+<!-- Satu topik per MR (mis. "koreksi UMK Jawa Timur 2026"). -->
 
 ## Dampak versi
 
-<!-- Judul PR yang di-squash wajib mengikuti Conventional Commits:
+<!-- Judul MR yang di-squash wajib mengikuti Conventional Commits:
      fix(...): ..., feat(...): ..., atau feat! / BREAKING CHANGE. -->
 
 - [ ] `patch` — perbaikan bug/data tanpa fitur baru
@@ -23,7 +23,7 @@ Sumber (tautan SK, Kepgub, rilis BPS, atau berita):
 - [ ] `confidence` sesuai bukti (`official` hanya jika ada penetapan resmi)
 - [ ] `source` dan `asOf` terisi
 
-## Sebelum mengirim PR
+## Sebelum mengirim MR
 
 - [ ] `npm run typecheck` lulus
 - [ ] `npm test` lulus, termasuk pemeriksaan integritas data

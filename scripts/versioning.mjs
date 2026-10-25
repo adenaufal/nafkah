@@ -346,7 +346,7 @@ function runPostversion() {
     );
   }
   console.log(
-    "[versioning] Tidak ada GitHub Release atau executable yang dibuat; ini hanya pencatatan versi dan changelog.",
+    "[versioning] Tidak ada release GitLab atau executable yang dibuat; ini hanya pencatatan versi dan changelog.",
   );
 }
 

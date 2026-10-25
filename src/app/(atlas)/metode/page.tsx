@@ -17,7 +17,7 @@ import {
 import { BAND_MEANING, BAND_ORDER, bandRange } from "@/lib/bands";
 import { formatDate, formatMonth, pct, rpShort } from "@/lib/format";
 import { limitations } from "@/lib/limitations";
-import { CORRECTION_FORM_URL } from "@/lib/links";
+import { CORRECTION_FORM_URL, REPO_URL, repoFileUrl } from "@/lib/links";
 import { profileSummary } from "@/lib/profile";
 import type { AffordabilityBand } from "@/lib/types";
 import {
@@ -34,8 +34,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/metode" },
 };
 
-const REPO = "https://github.com/adenaufal/nafkah";
-const DOC = (file: string) => `${REPO}/blob/main/docs/${file}`;
+const DOC = (file: string) => repoFileUrl(`docs/${file}`);
 
 const TOC: TocItem[] = [
   { id: "ringkas", label: "Ringkasnya" },
@@ -444,7 +443,7 @@ export default function MetodePage() {
             Profil tidak mengganti data daerah; ia mengalikan nilai dasar tiap
             kategori. Semua faktor adalah data yang bisa diperiksa di{" "}
             <a
-              href={`${REPO}/blob/main/src/data/multipliers.ts`}
+              href={repoFileUrl("src/data/multipliers.ts")}
               className="font-semibold text-accent-ink underline decoration-rule-2 underline-offset-2 hover:decoration-accent"
             >
               src/data/multipliers.ts
@@ -704,7 +703,7 @@ export default function MetodePage() {
           </div>
           <ul className="grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
             {[
-              ["Kode & dataset di GitHub", REPO],
+              ["Kode & dataset di GitLab", REPO_URL],
               ["Alur pencatatan koreksi", DOC("correction-ledger.md")],
               ["Audit daftar wilayah", DOC("audit-wilayah-2026-09.md")],
               ["Data komunitas", DOC("community-data.md")],

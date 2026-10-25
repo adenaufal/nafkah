@@ -67,24 +67,25 @@ kerja kecil, sedang, dan besar.
 
 ## Status publikasi dan kanal kontribusi
 
-Repositori sudah dibuat publik di GitHub dan aplikasi `v0.1.0`
-sudah dideploy. Checklist berikut mencatat kondisi pascapublikasi; item yang
+Repositori sudah dibuat publik dan aplikasi `v0.1.0` sudah dideploy. Pada
+Oktober 2026 repositori pindah dari GitHub ke
+[GitLab](https://gitlab.com/adenaufal/nafkah). Checklist berikut mencatat kondisi pascapublikasi; item yang
 masih ❌ adalah pekerjaan operasional atau keamanan, bukan syarat untuk membuka
 repo.
 
 | Item | Status |
 | --- | --- |
-| Repositori GitHub publik | ✅ |
+| Repositori publik di GitLab (pindah dari GitHub, Oktober 2026) | ✅ |
 | Aplikasi produksi di [nafkah.adenaufal.com](https://nafkah.adenaufal.com) | ✅ |
 | Dua lisensi: MIT untuk kode, CC-BY-4.0 untuk data | ✅ |
 | CONTRIBUTING + CI (typecheck/test/build) | ✅ |
 | Code of Conduct (Contributor Covenant 2.1) | ✅ |
-| Template issue/PR dan arahan ke Discussions (`.github/`) | ✅ |
+| Template issue/MR (`.gitlab/`) | ✅ |
 | Pemeriksaan data dengan skema Zod, validasi 514×3, dan JSON berversi | ✅ (AP-02) |
 | Penjelasan metode dan catatan bahwa UMK adalah patokan, bukan gaji nyata | ✅ (AP-01) |
 | File sementara dan data pribadi (screenshot, salinan masukan, log) masuk `.gitignore` | ✅ |
-| Form Airtable dan tautannya di `config.yml` | 🟡 Tautan sudah terpasang; pemeriksaan laporan masih manual (lihat [panduan kanal masukan](docs/feedback-channels.md)) |
-| GitHub Discussions | 🟡 Tautan sudah tersedia; aktivasi dan kategorinya perlu dipelihara maintainer |
+| Form Airtable dan tautannya di README serta template issue | 🟡 Tautan sudah terpasang; pemeriksaan laporan masih manual (lihat [panduan kanal masukan](docs/feedback-channels.md)) |
+| GitLab Issues untuk saran fitur dan bug | 🟡 Tautan sudah tersedia; labelnya perlu dipelihara maintainer |
 | `SECURITY.md` untuk situs statis | ❌ opsional |
 
 > Repo sudah publik dan AP-02 selesai. Alur pemeriksaan AP-04 tetap menjadi
@@ -95,8 +96,8 @@ repo.
 ## Roadmap Now / Next / Later
 
 Repositori dan aplikasi sudah publik. Form Airtable untuk koreksi data sudah
-ditautkan dari konfigurasi GitHub dan README; laporan yang masuk tetap diperiksa
-manual. Saran fitur dan bug diarahkan ke GitHub Discussions. Situs tetap
+ditautkan dari template issue GitLab dan README; laporan yang masuk tetap diperiksa
+manual. Saran fitur dan bug diarahkan ke GitLab Issues. Situs tetap
 menyajikan aset statis, tanpa layanan form yang dihosting sendiri. Pengumpulan
 laporan nantinya memakai agent terjadwal di luar situs. Keputusan 2 September
 2026 dan langkah pengelolaannya ada di [panduan kanal masukan](docs/feedback-channels.md).
@@ -122,7 +123,7 @@ agregat lokal, sehingga belum menyediakan analitik lintas pengguna.
 | AP-01 | Penjelasan metode dan batasan | Tampilkan metode dekat peta dan di jendela detail. Jelaskan asumsi awal 1 orang, arti tingkat keterjangkauan, serta UMK sebagai acuan resmi, bukan gaji aktual. | ✅ Ringkasan metode tersedia permanen tepat di atas peta (desktop/ponsel, keyboard), dengan profil aktif, rumus cakupan, batas band dari konstanta perhitungan, dan batasan UMK; catatan lengkap di Tentang dan detail. `source`/`asOf`/`confidence` tampil untuk upah, 10 kategori biaya, dan rentang sewa narasi. Tabel sensitivitas dihitung live dan dikunci di CI; keputusan pilihan awal di [catatan kalibrasi](docs/kalibrasi-default-2026-09.md). Hitungan agregat lokal lewat AP-06; telemetry lintas pengguna belum digunakan. | P0 · S |
 | AP-02 | Versi dataset dan pemeriksaan data | Gunakan skema Zod dan CI untuk menolak data tidak valid sebelum menerima koreksi komunitas. Setelah itu, pindahkan dataset ke file JSON dengan versi dan catatan perubahan. | ✅ Pemeriksaan Zod + integritas join di CI (`src/data/schema.ts`, `dataset.test.ts`, kini membaca file yang di-ship). Dataset pindah ke JSON berversi `public/data/v2026.1/` dengan `manifest.json` dan catatan perubahan `public/data/CHANGELOG.md`; aplikasi memuatnya lewat fetch runtime (`src/data/loader.ts`). | P0 · M |
 | AP-03 | Personalisasi rumah tangga v1.1 | Tambahkan jumlah anak dan isian cicilan/KPR pada kontrol pendapatan dan 2 upah yang sudah ada. Tampilkan profil aktif dan tombol reset. | ✅ Stepper jumlah anak (0–5, berlaku juga untuk single) dan isian cicilan KPR yang menggantikan estimasi hunian; profil aktif tampil di header drawer dan chip perbandingan, tombol reset sudah ada. Unit test mencakup anak dan cicilan, termasuk menjaga angka profil Keluarga v0.1 tetap identik. | P0 · M |
-| AP-04 | Form koreksi per wilayah | Buat form Airtable "Laporkan angka ini" dengan wilayah, kategori, nilai lama/usulan, periode, jenis bukti, sumber, dan kontak opsional. Laporan masuk ke antrean pemeriksaan manual (`Status=New`), tanpa mengubah dataset otomatis. | 🟡 Form, CTA kontekstual, skema antrean, serta validator proposal hasil review manual ✅ (`npm run corrections:validate`); validator memeriksa nilai lama, target, keputusan, provenance, dan integritas hasil simulasi, termasuk perubahan benchmark hunian bersama rentang sewa narasi, tanpa menulis dataset. Pemeriksaan laporan nyata serta penerimaan ke rilis masih ❌ (lihat [panduan kanal masukan](docs/feedback-channels.md); template GitHub ✅). | P0 · M |
+| AP-04 | Form koreksi per wilayah | Buat form Airtable "Laporkan angka ini" dengan wilayah, kategori, nilai lama/usulan, periode, jenis bukti, sumber, dan kontak opsional. Laporan masuk ke antrean pemeriksaan manual (`Status=New`), tanpa mengubah dataset otomatis. | 🟡 Form, CTA kontekstual, skema antrean, serta validator proposal hasil review manual ✅ (`npm run corrections:validate`); validator memeriksa nilai lama, target, keputusan, provenance, dan integritas hasil simulasi, termasuk perubahan benchmark hunian bersama rentang sewa narasi, tanpa menulis dataset. Pemeriksaan laporan nyata serta penerimaan ke rilis masih ❌ (lihat [panduan kanal masukan](docs/feedback-channels.md); template issue GitLab ✅). | P0 · M |
 | AP-05 | Audit wilayah yang diperdebatkan | Periksa Kep. Meranti, Samosir, Bandung, serta biaya transportasi/logistik dan kesehatan. Bandingkan hasil model dengan laporan lokal, lalu catat keputusan tiap kasus. | 🟡 Baseline reproduktif dan pemeriksaan read-only terhadap rujukan pemerintah untuk Meranti, Samosir, dan Bandung sudah dicatat di [audit wilayah September 2026](docs/audit-wilayah-2026-09.md); rentang sewa narasi kini juga berprovenance. Bukti penggunaan lokal yang representatif dan keputusan perubahan data masih ❌. | P0 · S/M |
 | AP-06 | Kemudahan menemukan dan memakai fitur | Uji ulang Pendapatan sendiri, filter tingkat keterjangkauan, mode gelap, dan legenda di ponsel serta lewat keyboard. Perjelas tombol tindakan dan catat penggunaan tanpa data pribadi. | ✅ QA manual ponsel 375px + keyboard/focus trap untuk alur utama; CTA, status relokasi, filter, tema, dan legenda diberi label jelas. Hitungan event hanya agregat di localStorage. | P1 · S |
 | AP-07 | Perbandingan dan berbagi hasil untuk relokasi | Bagikan wilayah, asumsi, mode warna, dan filter lewat URL berversi; lalu pisahkan gaji asal dari biaya kota tujuan dan tambahkan affordance berbagi di panel hasil. | ✅ URL v2 membawa gaji asal dan tetap membaca v1; model Kota A → Kota B, biaya tujuan, UMK tujuan, provenance, status persisten, dan affordance relokasi sudah tersedia serta diuji round-trip. Embed tetap backlog terpisah. | P0 · M |
@@ -150,7 +151,7 @@ agregat lokal, sehingga belum menyediakan analitik lintas pengguna.
 ### Urutan eksekusi untuk satu maintainer
 
 1. Rilis v0.4.0 dengan AP-15 dan AP-17 dari gelombang masukan Oktober, lalu umumkan tindak lanjutnya di kanal tempat masukan itu muncul.
-2. Pastikan kanal kontribusi publik tetap berfungsi: pantau form Airtable dan Discussions, lalu operasionalkan antrean pemeriksaan (AP-04).
+2. Pastikan kanal kontribusi publik tetap berfungsi: pantau form Airtable dan GitLab Issues, lalu operasionalkan antrean pemeriksaan (AP-04).
 3. Kumpulkan bukti lokal untuk audit Meranti, Samosir, Bandung, biaya transportasi, dan kesehatan; catat keputusan per kasus (AP-05).
 4. Setelah AP-04 berjalan, tindak lanjuti laporan sampai rilis dengan draft PR dan persetujuan manusia (AP-10) — file JSON berversi sudah ✅ (`public/data/v2026.1/` + catatan perubahan).
 5. Pertahankan QA aksesibilitas dan kompatibilitas URL v2/v1; pekerjaan lanjutan berikutnya adalah edit struk (AP-16), lapisan komunitas (AP-08), dan kepatuhan/gaji aktual (AP-09).
