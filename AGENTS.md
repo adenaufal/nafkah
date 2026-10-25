@@ -14,9 +14,9 @@ feat(data)!: ubah skema data       -> MAJOR
 - `docs`, `chore`, `test`, `ci`, `build`, `style`, dan `refactor` tidak
   menaikkan versi otomatis kecuali perubahan tersebut memang breaking atau
   commit memakai `!`.
-- Jangan menentukan level versi berdasarkan jumlah baris atau ukuran PR.
+- Jangan menentukan level versi berdasarkan jumlah baris atau ukuran MR.
   Gunakan dampak terhadap pengguna dan kompatibilitas lama.
-- Satu PR sebaiknya satu topik dan judul PR yang di-squash harus mengikuti
+- Satu merge request (MR) sebaiknya satu topik dan judul MR yang di-squash harus mengikuti
   format commit di atas.
 - Jangan menjalankan version bump di tengah pengerjaan fitur. Versioning
   dilakukan pada jadwal mingguan atau saat batch perubahan sudah siap.
@@ -36,4 +36,4 @@ npm run hooks:install
 ```
 
 Hook ini membantu, tetapi aturan tetap harus dipatuhi jika commit dibuat dari
-GitHub atau jika hook sengaja dilewati.
+GitLab atau jika hook sengaja dilewati.
