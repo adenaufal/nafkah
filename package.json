@@ -8,10 +8,10 @@
   "homepage": "https://nafkah.adenaufal.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/adenaufal/nafkah.git"
+    "url": "https://gitlab.com/adenaufal/nafkah.git"
   },
   "bugs": {
-    "url": "https://github.com/adenaufal/nafkah/issues"
+    "url": "https://gitlab.com/adenaufal/nafkah/-/issues"
   },
   "keywords": [
     "indonesia",
